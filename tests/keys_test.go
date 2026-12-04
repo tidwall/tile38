@@ -230,6 +230,16 @@ func keys_FSET_test(mc *mockServer) error {
 		Do("GET", "cases", "allcases", "WITHFIELDS").JSON().Str(
 			`{"ok":true,"object":{"type":"Point","coordinates":[2,1]},"fields":{"UPPERCASE":1,"camelCase":1,"lowercase":1}}`,
 		),
+
+		Do("SET", "mykey", "myid", "POINT", 1, 2).OK(),
+		Do("FSET", "mykey", "myid", "NX", "key", "value").Str("1"),
+		Do("FSET", "mykey", "myid", "NX", "key", "different value").Str("0"),
+		Do("FGET", "mykey", "myid", "key").Str("value"),
+		Do("FSET", "mykey", "myid", "NX", "key", "different value", "newkey", "newvalue").Str("1"),
+		Do("FGET", "mykey", "myid", "key").Str("value"),
+		Do("FGET", "mykey", "myid", "newkey").Str("newvalue"),
+		Do("FSET", "mykey", "myid", "key", "updated").Str("1"),
+		Do("FGET", "mykey", "myid", "key").Str("updated"),
 	)
 }
 func keys_FGET_test(mc *mockServer) error {

@@ -14,7 +14,7 @@ jobs:
       - name: Set up Go 1.x
         uses: actions/setup-go@v6
         with:
-          go-version: ^1.26
+          go-version: ^1.27
 
       - name: Check out code
         uses: actions/checkout@v6

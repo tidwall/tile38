@@ -2,6 +2,18 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.39.0] = 2026-12-06
+
+### Added 
+#819: add A5 pentagonal geospatial index (@XanderD99)
+
+### Fixed
+- c106bc9: Return objects in order of ids for WITHIN and INTERSECTS
+
+### Updated
+- 79701ee: Go 1.27
+- Update various dependencies
+
 ## [1.38.0] = 2026-06-08
 ### Added 
 - #806: Support multiple Kafka broker addresses in endpoint URL (@badaverse)

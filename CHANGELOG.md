@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.39.0] = 2026-12-06
 
 ### Added 
-#819: add A5 pentagonal geospatial index (@XanderD99)
+- #819: Add A5 pentagonal geospatial index (@XanderD99)
 
 ### Fixed
 - c106bc9: Return objects in order of ids for WITHIN and INTERSECTS

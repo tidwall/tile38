@@ -925,7 +925,7 @@ func retrerr(err error) (resp.Value, error) {
 	return resp.Value{}, err
 }
 
-// FSET key id [XX] field value [field value...]
+// FSET key id [XX|NX] field value [field value...]
 func (s *Server) cmdFSET(msg *Message) (resp.Value, commandDetails, error) {
 	start := time.Now()
 	if s.config.maxMemory() > 0 && s.outOfMemory.Load() {
@@ -937,6 +937,7 @@ func (s *Server) cmdFSET(msg *Message) (resp.Value, commandDetails, error) {
 	var id string
 	var key string
 	var xx bool
+	var nx bool
 	var ret bool
 	var withfields bool
 	kind := "object"
@@ -954,6 +955,8 @@ func (s *Server) cmdFSET(msg *Message) (resp.Value, commandDetails, error) {
 		switch strings.ToLower(arg) {
 		case "xx":
 			xx = true
+		case "nx":
+			nx = true
 		case "return":
 			if ret {
 				return retwerr(errInvalidArgument(args[i]))
@@ -1037,6 +1040,9 @@ func (s *Server) cmdFSET(msg *Message) (resp.Value, commandDetails, error) {
 		ofields := o.Fields()
 		for _, f := range fields {
 			prev := ofields.Get(f.Name())
+			if nx && prev != field.ZeroField {
+				continue
+			}
 			if !prev.Value().Equals(f.Value()) {
 				ofields = ofields.Set(f)
 				updateCount++

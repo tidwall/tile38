@@ -385,6 +385,12 @@ var commandsJSON = `{
         "optional": true
       },
       {
+        "command": "NX",
+        "name": [],
+        "type": [],
+        "optional": true
+      },
+      {
         "name": ["field", "value"],
         "type": ["string", "double"]
       },
